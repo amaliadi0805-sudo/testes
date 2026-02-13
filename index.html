@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Nomor Surat</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+        input, select, button { padding: 10px; margin: 10px 0; width: 100%; box-sizing: border-box; }
+        button { background: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        #result { background: #f8f9fa; padding: 20px; margin-top: 20px; border-radius: 5px; font-size: 24px; font-weight: bold; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>Generator Nomor Surat Otomatis</h1>
+    <p>Masukkan nomor urut terakhir dan pilih kode surat untuk generate nomor baru.</p>
+    
+    <form id="nomorForm">
+        <label for="urut">Nomor Urut (misal: 1 untuk 001):</label>
+        <input type="number" id="urut" min="1" value="1" required>
+        
+        <label for="kode">Kode Surat (misal: SPT):</label>
+        <input type="text" id="kode" value="SPT" required>
+        
+        <button type="submit">Generate Nomor Surat</button>
+    </form>
+    
+    <div id="result" style="display: none;"></div>
+
+    <script>
+        function getRomanMonth() {
+            const month = new Date().getMonth() + 1;
+            const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+            return roman[month - 1];[web:11]
+        }
+
+        document.getElementById('nomorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const urut = parseInt(document.getElementById('urut').value);
+            const kode = document.getElementById('kode').value.toUpperCase();
+            const paddedUrut = urut.toString().padStart(3, '0');[web:1]
+            const romanMonth = getRomanMonth();
+            const year = new Date().getFullYear();
+            const nomor = `${paddedUrut}/${kode}/${romanMonth}/${year}`;[web:2][web:6]
+            document.getElementById('result').textContent = nomor;
+            document.getElementById('result').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
